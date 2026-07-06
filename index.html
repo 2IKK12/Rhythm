@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rhythm - 生活节律仪表盘</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#F3F5EF">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><span class="logo"></span><div><h1>Rhythm</h1><span>生活节律仪表盘</span></div></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+    <nav class="nav" aria-label="主导航">
+      <button class="active" data-page="today">今天</button>
+      <button data-page="flow">今日流动</button>
+      <button data-page="areas">生活领域</button>
+      <button data-page="review">每日回望</button>
+    </nav>
+    <button class="sound-toggle" id="soundToggle" type="button">♫ 声音</button>
+  </div>
+</header>
+<div class="sound-shell" id="soundPanel" aria-label="环境声音">
+  <div class="sound-head"><div><strong>环境模式</strong><span> 声音由网页本地生成，不依赖网络。</span></div><div style="display:flex;align-items:center;gap:8px"><span id="soundState">安静</span><button class="sound-off" id="soundOffBtn" type="button">关闭声音</button></div></div>
+  <div class="sound-options" id="soundOptions">
+    <button class="sound-option" data-env="off">安静</button>
+    <button class="sound-option" data-env="auto">随阶段</button>
+    <button class="sound-option" data-env="rain">雨声</button>
+    <button class="sound-option" data-env="forest">森林</button>
+    <button class="sound-option" data-env="ocean">海边</button>
+    <button class="sound-option" data-env="cafe">咖啡馆</button>
+    <button class="sound-option" data-env="night">夜晚</button>
+  </div>
+</div>
+<main>
+<section id="today" class="page active">
+  <div class="home-hero card">
+    <div class="river"></div>
+    <div class="home-grid">
+      <div>
+        <p class="kicker">Today Rhythm</p>
+        <div class="time-big" id="currentTime">--:--</div>
+        <div class="date-line" id="dateLine"></div>
+        <h2 class="phase-en" id="phaseEn">Morning</h2>
+        <div class="phase-zh" id="phaseZh">晨间启动</div>
+        <p class="phase-desc" id="phaseDesc">进入今天。</p>
+        <div class="focus-card">
+          <small>现在唯一应该关注</small>
+          <div class="focus-title" id="focusTitle">添加今天的第一件事项</div>
+          <div class="focus-meta" id="focusMeta">先把生活放进节奏里。</div>
+          <div id="pomoBox"></div>
+        </div>
+        <div class="home-actions">
+          <button class="btn primary" id="startTask">开始当前事项</button>
+          <button class="btn" id="doneTask">完成当前事项</button>
+          <button class="btn" id="nextPhase">进入下一阶段</button>
+          <button class="btn ghost" id="extendPhase">延长 15 分钟</button>
+          <button class="btn ghost" id="openItems">打开今日事项</button>
+          <button class="btn ghost" id="quickNoteBtn">快速记录一句</button>
+        </div>
+        <div class="fallback-banner" id="fallbackBanner">今天不用追回全部计划，只需要把生活重新接住。</div>
+      </div>
+      <aside class="side-mini">
+        <h3>下一阶段</h3>
+        <div class="next-box"><strong id="nextName">Focus</strong><span id="nextText">09:30 · 专注时段</span></div>
+        <div class="quick-note"><input class="field" id="quickNoteInput" placeholder="快速记录一句当前状态"><button class="btn small" id="saveQuickNote">保存</button></div>
+      </aside>
+    </div>
+    <div class="ribbon-wrap">
+      <div class="ribbon-head"><span>今日节律</span><span id="ribbonProgressText">--</span></div>
+      <div class="ribbon" id="ribbon"><span class="progress-marker" id="progressMarker"></span></div>
+      <div class="ribbon-labels" id="ribbonLabels"></div>
+    </div>
+  </div>
+</section>
+<section id="flow" class="page">
+  <div class="section-head"><div><p class="kicker">Today's Flow</p><h2>今天如何流动</h2></div><p>按照人的状态，而不是普通任务列表来组织一天。</p></div>
+  <div class="timeline" id="flowTimeline"></div>
+</section>
+<section id="areas" class="page">
+  <div class="section-head"><div><p class="kicker">Life Areas</p><h2>生活是否平衡</h2></div><p>生活领域会随着今日事项慢慢形成图形。</p></div>
+  <div class="areas-layout">
+    <div class="balance-card card"><div class="donut" id="donut"><div class="donut-center"><div><strong id="donutScore">0</strong><span>今日事项</span></div></div></div><div class="area-grid" id="areaGrid"></div></div>
+    <div class="task-panel card"><div class="task-panel-head"><h3 id="areaTitle">今日事项</h3><button class="btn primary" id="addTask">添加事项</button></div><div id="taskList" class="task-list"></div></div>
+  </div>
+</section>
+<section id="review" class="page">
+  <div class="section-head"><div><p class="kicker">Reflection</p><h2>今天发生了什么</h2></div><p>每日回望既保存今天，也向过去延伸。这里不是效率评分，而是你的生活节律档案。</p></div>
+  <div class="insight card" id="dailyInsight"><strong>今天还很安静。</strong>添加第一件事项后，Rhythm 会开始记录今天的节奏。</div>
+  <div class="review-grid" id="signals"></div>
+  <div class="card" style="padding:20px;margin:16px 0"><h3 style="margin:0 0 10px">时间流向</h3><div class="flowbar" id="flowbar"></div><div class="legend" id="flowLegend"></div></div>
+  <div class="card" style="padding:20px;margin:16px 0"><div class="task-panel-head"><h3>今日记录</h3><button class="btn small" id="archiveToday">保存今天到过往回望</button></div><div id="todayJournal" class="journal-box"></div></div><div class="card" style="padding:20px;margin:16px 0"><div class="task-panel-head"><h3>今天留下的话</h3><span class="pill">Memory Stream</span></div><div id="memoryStream" class="memory-stream"></div></div>
+  <div class="card" style="padding:20px;margin:16px 0"><h3 style="margin:0 0 14px">每日复盘</h3><div class="review-form" id="reviewForm"></div><div class="sheet-actions"><button class="btn primary" id="saveReview">保存复盘</button></div></div>
+  <div class="card" style="padding:20px;margin:16px 0"><div class="task-panel-head"><h3>过往回望</h3><button class="btn ghost small" id="clearHistory">清空过往记录</button></div><div id="reflectHistoryList" class="history-list"></div></div>
+</section>
+</main>
+</div>
+<div class="modal" id="modal"><div class="sheet"><div class="handle"></div><div id="sheetContent"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="js/app.js" defer></script>
+</body>
+</html>
